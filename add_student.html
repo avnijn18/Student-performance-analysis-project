@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Student | StudentCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🎓 StudentCare</h2>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/students">Students</a>
+
+        <a href="/performance">Performance</a>
+
+        <a href="/alerts">Alerts</a>
+
+        <a href="/upload"
+           class="nav-upload">
+
+            Upload Excel
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="upload-page">
+
+    <div class="upload-container">
+
+        <p class="eyebrow">
+
+            STUDENT MANAGEMENT
+
+        </p>
+
+        <h1>
+
+            Add New Student
+
+        </h1>
+
+        <p class="upload-description">
+
+            Enter the student's academic performance data.
+
+        </p>
+
+
+        <form action="/add_student"
+              method="POST">
+
+
+            <input type="text"
+                   name="name"
+                   placeholder="Student Name"
+                   required>
+
+
+            <input type="number"
+                   name="attendance"
+                   placeholder="Attendance (%)"
+                   min="0"
+                   max="100"
+                   required>
+
+
+            <input type="number"
+                   name="test1"
+                   placeholder="Test 1 Score"
+                   min="0"
+                   max="100"
+                   required>
+
+
+            <input type="number"
+                   name="test2"
+                   placeholder="Test 2 Score"
+                   min="0"
+                   max="100"
+                   required>
+
+
+            <input type="number"
+                   name="assignment"
+                   placeholder="Assignment Score"
+                   min="0"
+                   max="100"
+                   required>
+
+
+            <input type="number"
+                   name="participation"
+                   placeholder="Participation Score"
+                   min="0"
+                   max="100"
+                   required>
+
+
+            <input type="number"
+                   name="previous_performance"
+                   placeholder="Previous Performance"
+                   min="0"
+                   max="100"
+                   required>
+
+
+            <button type="submit"
+                    class="primary-button upload-button">
+
+                Add Student
+
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

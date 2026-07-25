@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Students</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>StudentCare</h2>
+
+    <div>
+
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/add">Add Student</a>
+
+    </div>
+
+</nav>
+
+
+<div class="table-container">
+
+    <h1>Student Performance Records</h1>
+
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Attendance</th>
+            <th>Marks</th>
+            <th>CGPA</th>
+            <th>Backlogs</th>
+            <th>Risk Level</th>
+
+        </tr>
+
+
+        {% for student in students %}
+
+        <tr>
+
+            <td>{{ student["id"] }}</td>
+
+            <td>{{ student["name"] }}</td>
+
+            <td>{{ student["attendance"] }}%</td>
+
+            <td>{{ student["marks"] }}%</td>
+
+            <td>{{ student["cgpa"] }}</td>
+
+            <td>{{ student["backlogs"] }}</td>
+
+            <td>
+
+                {% if student["risk"] == "High" %}
+
+                    <span class="risk-high">
+                        High Risk
+                    </span>
+
+                {% elif student["risk"] == "Medium" %}
+
+                    <span class="risk-medium">
+                        Medium Risk
+                    </span>
+
+                {% else %}
+
+                    <span class="risk-low">
+                        Low Risk
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

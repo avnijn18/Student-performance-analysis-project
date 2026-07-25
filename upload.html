@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Upload Excel</title>
+
+
+    <link rel="stylesheet"
+
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <h2>🎓 StudentCare</h2>
+
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/students">Students</a>
+
+        <a href="/performance">Performance</a>
+
+        <a href="/alerts">Alerts</a>
+
+    </div>
+
+</nav>
+
+
+<main class="upload-page">
+
+
+    <div class="upload-container">
+
+
+        <p class="eyebrow">
+
+            DATA MANAGEMENT
+
+        </p>
+
+
+        <h1>
+
+            Upload Academic Data
+
+        </h1>
+
+
+        <p class="upload-description">
+
+            Upload an Excel file to update student performance
+            data and automatically refresh the dashboard.
+
+        </p>
+
+
+        {% with messages = get_flashed_messages() %}
+
+
+            {% if messages %}
+
+
+                {% for message in messages %}
+
+
+                    <div class="flash-message">
+
+                        {{ message }}
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            {% endif %}
+
+
+        {% endwith %}
+
+
+        <form action="/upload_excel"
+
+              method="POST"
+
+              enctype="multipart/form-data">
+
+
+            <label class="file-upload">
+
+
+                <span class="upload-icon">
+
+                    📁
+
+                </span>
+
+
+                <strong>
+
+                    Choose Excel File
+
+                </strong>
+
+
+                <small>
+
+                    .xlsx or .xls files only
+
+                </small>
+
+
+                <input type="file"
+
+                       name="file"
+
+                       accept=".xlsx,.xls"
+
+                       required>
+
+            </label>
+
+
+            <button type="submit"
+
+                    class="primary-button upload-button">
+
+                Upload & Analyze Data
+
+            </button>
+
+
+        </form>
+
+
+        <div class="format-box">
+
+
+            <h3>
+
+                Required Excel Columns
+
+            </h3>
+
+
+            <p>
+
+                Your Excel file must contain:
+
+            </p>
+
+
+            <div class="column-list">
+
+
+                <span>Name</span>
+
+                <span>Attendance</span>
+
+                <span>Test1</span>
+
+                <span>Test2</span>
+
+                <span>Assignment</span>
+
+                <span>Participation</span>
+
+                <span>Previous_Performance</span>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

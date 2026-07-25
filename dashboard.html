@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | StudentCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <h2>🎓 StudentCare</h2>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/students">Students</a>
+
+            <a href="/performance">Performance</a>
+
+            <a href="/alerts">Alerts</a>
+
+            <a href="/upload"
+               class="nav-upload">
+
+                Upload Excel
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="dashboard">
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <p class="eyebrow">
+
+                    PERFORMANCE OVERVIEW
+
+                </p>
+
+                <h1>
+
+                    Student Performance Dashboard
+
+                </h1>
+
+                <p>
+
+                    Monitor academic progress and identify
+                    students who may need additional support.
+
+                </p>
+
+            </div>
+
+
+            <div class="date-badge">
+
+                📊 Live Dataset Analysis
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stat-grid">
+
+
+            <!-- TOTAL STUDENTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span>👨‍🎓</span>
+
+                    <small>
+
+                        TOTAL STUDENTS
+
+                    </small>
+
+                </div>
+
+                <h2>
+
+                    {{ total_students }}
+
+                </h2>
+
+                <p>
+
+                    Students in uploaded dataset
+
+                </p>
+
+            </div>
+
+
+            <!-- HIGH RISK -->
+
+            <div class="stat-card alert-stat">
+
+                <div class="stat-top">
+
+                    <span>🚨</span>
+
+                    <small>
+
+                        HIGH RISK
+
+                    </small>
+
+                </div>
+
+                <h2>
+
+                    {{ high_risk }}
+
+                </h2>
+
+                <p>
+
+                    Immediate attention required
+
+                </p>
+
+            </div>
+
+
+            <!-- MEDIUM RISK -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span>⚠️</span>
+
+                    <small>
+
+                        MEDIUM RISK
+
+                    </small>
+
+                </div>
+
+                <h2>
+
+                    {{ medium_risk }}
+
+                </h2>
+
+                <p>
+
+                    Students needing monitoring
+
+                </p>
+
+            </div>
+
+
+            <!-- LOW RISK -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span>✅</span>
+
+                    <small>
+
+                        LOW RISK
+
+                    </small>
+
+                </div>
+
+                <h2>
+
+                    {{ low_risk }}
+
+                </h2>
+
+                <p>
+
+                    Students performing well
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- AVERAGE PERFORMANCE -->
+
+        <div class="dashboard-grid">
+
+
+            <div class="panel">
+
+
+                <div class="panel-header">
+
+                    <p class="eyebrow">
+
+                        ACADEMIC INSIGHTS
+
+                    </p>
+
+                    <h2>
+
+                        Overall Performance
+
+                    </h2>
+
+                    <p>
+
+                        Average metrics calculated from
+                        the uploaded Excel dataset.
+
+                    </p>
+
+                </div>
+
+
+                <div class="risk-bars">
+
+
+                    <!-- ATTENDANCE -->
+
+                    <div class="risk-row">
+
+                        <div>
+
+                            <strong>
+
+                                Average Attendance
+
+                            </strong>
+
+                            <span>
+
+                                {{ avg_attendance }}%
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress">
+
+                            <div class="progress-low"
+
+                                 style="width: {{ avg_attendance }}%;">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TEST SCORE -->
+
+                    <div class="risk-row">
+
+                        <div>
+
+                            <strong>
+
+                                Average Test Score
+
+                            </strong>
+
+                            <span>
+
+                                {{ avg_test_score }}%
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress">
+
+                            <div class="progress-medium"
+
+                                 style="width: {{ avg_test_score }}%;">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- INSIGHT CARD -->
+
+
+            <div class="panel insight-panel">
+
+
+                <div class="insight-icon">
+
+                    💡
+
+                </div>
+
+
+                <h2>
+
+                    Early Intervention Matters
+
+                </h2>
+
+
+                <p>
+
+                    Students with low attendance and
+                    declining test performance can be
+                    identified early.
+
+                </p>
+
+
+                <a href="/alerts">
+
+                    View Students Requiring Attention →
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="panel quick-actions">
+
+
+            <div class="panel-header">
+
+                <p class="eyebrow">
+
+                    QUICK ACTIONS
+
+                </p>
+
+                <h2>
+
+                    Manage Student Data
+
+                </h2>
+
+            </div>
+
+
+            <div class="action-buttons">
+
+
+                <a href="/upload"
+
+                   class="primary-button">
+
+                    📤 Upload New Excel Dataset
+
+                </a>
+
+
+                <a href="/students"
+
+                   class="secondary-button">
+
+                    👨‍🎓 View All Students
+
+                </a>
+
+
+                <a href="/performance"
+
+                   class="secondary-button">
+
+                    📈 View Performance
+
+                </a>
+
+
+                <a href="/alerts"
+
+                   class="secondary-button">
+
+                    🚨 View Alerts
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+    <footer>
+
+        <p>
+
+            <strong>StudentCare</strong>
+
+            <span>•</span>
+
+            Student Performance & Dropout Prevention System
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

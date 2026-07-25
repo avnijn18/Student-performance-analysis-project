@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Performance | StudentCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <h2>🎓 StudentCare</h2>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/students">Students</a>
+
+            <a href="/performance">Performance</a>
+
+            <a href="/alerts">Alerts</a>
+
+            <a href="/upload"
+               class="nav-upload">
+
+                Upload Excel
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PERFORMANCE PAGE -->
+
+    <main class="page-container">
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <p class="eyebrow">
+
+                    ACADEMIC ANALYTICS
+
+                </p>
+
+                <h1>
+
+                    Student Performance
+
+                </h1>
+
+                <p>
+
+                    Track test scores, assignments, attendance
+                    and overall academic progress.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PERFORMANCE CARDS -->
+
+        {% if students %}
+
+
+        <div class="performance-grid">
+
+
+            {% for student in students %}
+
+
+            <div class="performance-card">
+
+
+                <!-- STUDENT HEADER -->
+
+                <div class="performance-header">
+
+
+                    <div class="student-name">
+
+
+                        <div class="avatar">
+
+                            {{ student["name"][0] }}
+
+                        </div>
+
+
+                        <div>
+
+
+                            <strong>
+
+                                {{ student["name"] }}
+
+                            </strong>
+
+
+                            <small>
+
+                                Academic Performance Profile
+
+                            </small>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- RISK BADGE -->
+
+                    {% if student["risk"] == "High" %}
+
+                    <span class="badge high-badge">
+
+                        High Risk
+
+                    </span>
+
+
+                    {% elif student["risk"] == "Medium" %}
+
+                    <span class="badge medium-badge">
+
+                        Medium Risk
+
+                    </span>
+
+
+                    {% else %}
+
+                    <span class="badge low-badge">
+
+                        Low Risk
+
+                    </span>
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <!-- ATTENDANCE -->
+
+                <div class="metric">
+
+
+                    <div>
+
+                        <strong>
+
+                            Attendance
+
+                        </strong>
+
+
+                        <span>
+
+                            {{ student["attendance"] }}%
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-track">
+
+
+                        <div style="width: {{ student['attendance'] }}%;">
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- TEST 1 -->
+
+                <div class="metric">
+
+
+                    <div>
+
+                        <strong>
+
+                            Test 1
+
+                        </strong>
+
+
+                        <span>
+
+                            {{ student["test1"] }}%
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-track">
+
+
+                        <div style="width: {{ student['test1'] }}%;">
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- TEST 2 -->
+
+                <div class="metric">
+
+
+                    <div>
+
+                        <strong>
+
+                            Test 2
+
+                        </strong>
+
+
+                        <span>
+
+                            {{ student["test2"] }}%
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-track">
+
+
+                        <div style="width: {{ student['test2'] }}%;">
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ASSIGNMENT -->
+
+                <div class="metric">
+
+
+                    <div>
+
+                        <strong>
+
+                            Assignment
+
+                        </strong>
+
+
+                        <span>
+
+                            {{ student["assignment"] }}%
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-track">
+
+
+                        <div style="width: {{ student['assignment'] }}%;">
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- PARTICIPATION -->
+
+                <div class="metric">
+
+
+                    <div>
+
+                        <strong>
+
+                            Participation
+
+                        </strong>
+
+
+                        <span>
+
+                            {{ student["participation"] }}%
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-track">
+
+
+                        <div style="width: {{ student['participation'] }}%;">
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- PREVIOUS PERFORMANCE -->
+
+                <div class="metric">
+
+
+                    <div>
+
+                        <strong>
+
+                            Previous Performance
+
+                        </strong>
+
+
+                        <span>
+
+                            {{ student["previous_performance"] }}%
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-track">
+
+
+                        <div style="width: {{ student['previous_performance'] }}%;">
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty-state">
+
+
+            <div class="insight-icon">
+
+                📊
+
+            </div>
+
+
+            <h2>
+
+                No Performance Data Available
+
+            </h2>
+
+
+            <p>
+
+                Upload an Excel dataset to view student
+                performance analytics.
+
+            </p>
+
+
+            <br>
+
+
+            <a href="/upload"
+
+               class="primary-button">
+
+                Upload Excel Dataset
+
+            </a>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+    <footer>
+
+        <p>
+
+            <strong>StudentCare</strong>
+
+            <span>•</span>
+
+            Student Performance & Dropout Prevention System
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

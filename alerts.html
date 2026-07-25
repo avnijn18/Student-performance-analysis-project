@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Alerts | StudentCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <h2>🎓 StudentCare</h2>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/students">Students</a>
+
+            <a href="/performance">Performance</a>
+
+            <a href="/alerts">Alerts</a>
+
+            <a href="/upload"
+               class="nav-upload">
+
+                Upload Excel
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ALERTS PAGE -->
+
+    <main class="page-container">
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <p class="eyebrow">
+
+                    EARLY WARNING SYSTEM
+
+                </p>
+
+                <h1>
+
+                    Student Alerts
+
+                </h1>
+
+                <p>
+
+                    Students showing one or more performance
+                    warning signs are listed below.
+
+                </p>
+
+            </div>
+
+
+            <div class="alert-count">
+
+                🚨 {{ students|length }} Students Need Attention
+
+            </div>
+
+        </div>
+
+
+        <!-- ALERT LIST -->
+
+        {% if students %}
+
+
+        <div class="alert-list">
+
+
+            {% for student in students %}
+
+
+            <div class="alert-card">
+
+
+                <!-- STUDENT INFORMATION -->
+
+                <div class="alert-student">
+
+
+                    <div class="avatar alert-avatar">
+
+                        {{ student["name"][0] }}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+
+                            {{ student["name"] }}
+
+                        </strong>
+
+
+                        <p>
+
+                            Risk Level:
+
+                            <strong>
+
+                                {{ student["risk"] }}
+
+                            </strong>
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- WARNING SIGNS -->
+
+                <div class="warning-tags">
+
+
+                    {% if student["attendance"] < 60 %}
+
+                    <span>
+
+                        📅 Low Attendance
+
+                    </span>
+
+                    {% endif %}
+
+
+                    {% if student["test1"] < 50 %}
+
+                    <span>
+
+                        📝 Test 1 Concern
+
+                    </span>
+
+                    {% endif %}
+
+
+                    {% if student["test2"] < 50 %}
+
+                    <span>
+
+                        📉 Test 2 Concern
+
+                    </span>
+
+                    {% endif %}
+
+
+                    {% if student["assignment"] < 50 %}
+
+                    <span>
+
+                        📚 Assignment Concern
+
+                    </span>
+
+                    {% endif %}
+
+
+                    {% if student["participation"] < 50 %}
+
+                    <span>
+
+                        🙋 Low Participation
+
+                    </span>
+
+                    {% endif %}
+
+
+                    {% if (
+
+                        student["previous_performance"]
+
+                        -
+
+                        (
+
+                            (
+
+                                student["test1"]
+
+                                +
+
+                                student["test2"]
+
+                                +
+
+                                student["assignment"]
+
+                            ) / 3
+
+                        )
+
+                    ) >= 15 %}
+
+                    <span>
+
+                        📉 Performance Decline
+
+                    </span>
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <!-- ACTION -->
+
+                <div>
+
+                    <a href="/students"
+
+                       class="secondary-button">
+
+                        View Profile
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- NO ALERTS -->
+
+        <div class="empty-state">
+
+
+            <div class="insight-icon">
+
+                🎉
+
+            </div>
+
+
+            <h2>
+
+                No Critical Alerts
+
+            </h2>
+
+
+            <p>
+
+                No students currently match the warning
+                criteria. Keep monitoring their progress.
+
+            </p>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+    <footer>
+
+        <p>
+
+            <strong>StudentCare</strong>
+
+            <span>•</span>
+
+            Student Performance & Dropout Prevention System
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
